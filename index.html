@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVS Debt Collection Management OPC</title>
+<style>
+  :root{
+    --navy:#0B2545;
+    --navy-deep:#081A33;
+    --sage:#A9C6A3;
+    --sage-deep:#7FA878;
+    --cream:#F7F8F5;
+    --gold:#B9975B;
+    --ink:#1B1B1B;
+    --line:rgba(255,255,255,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ font-family:'Georgia','Times New Roman',serif !important; background:var(--cream) !important; color:var(--ink) !important; line-height:1.6 !important; overflow-x:hidden;}
+  .sans{ font-family:-apple-system, BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif !important; }
+
+  header{
+    background:var(--navy) !important; color:var(--cream) !important; padding:20px 6%;
+    display:flex; justify-content:space-between; align-items:center;
+    border-bottom:1px solid var(--line); position:relative; z-index:5;
+  }
+  .logo{ font-size:1.3rem; letter-spacing:0.03em !important; font-weight:bold !important; color:#F7F8F5 !important; }
+  .logo span{ color:var(--gold) !important; display:block; font-size:0.6rem; letter-spacing:0.18em !important; text-transform:uppercase !important; font-family:-apple-system, BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif !important;}
+  nav a{ color:var(--cream) !important; text-decoration:none !important; margin-left:26px; font-size:0.9rem; font-family:-apple-system, BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif !important;}
+  nav a:hover{ color:var(--gold) !important; }
+
+  .hero{
+    background:linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%) !important;
+    color:var(--cream) !important; padding:80px 6% 110px; position:relative; overflow:hidden;
+  }
+  .hero-blob{
+    position:absolute; right:-120px; top:-80px; width:420px; height:420px;
+    background:radial-gradient(circle, rgba(169,198,163,0.18) 0%, transparent 70%) !important;
+    border-radius:50%;
+  }
+  .hero .eyebrow{
+    text-transform:uppercase !important; letter-spacing:0.18em !important; font-size:0.75rem;
+    color:#B9975B !important; margin-bottom:16px;
+    font-family:-apple-system, BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif !important;
+  }
+  .hero h1{ font-size:2.7rem; max-width:760px; font-weight:normal !important; line-height:1.3 !important; position:relative; color:#F7F8F5 !important;}
+  .hero p{ max-width:560px; margin-top:20px; font-size:1.05rem; color:rgba(247,248,245,0.85) !important; position:relative;}
+  .hero .cta{
+    display:inline-block; margin-top:32px; padding:14px 30px;
+    background:var(--gold) !important; color:var(--navy-deep) !important; text-decoration:none !important;
+    font-weight:600 !important; letter-spacing:0.02em !important; position:relative;
+    font-family:-apple-system, BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif !important;
+  }
+  .hero .cta:hover{ background:#cfaf74 !important; }
+
+  .wave{ display:block; width:100%; line-height:0 !important; margin-top:-2px; }
+
+  .strip{
+    background:var(--sage) !important; padding:26px 6%;
+    display:flex; gap:40px; flex-wrap:wrap;
+    font-family:-apple-system, BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif !important;
+  }
+  .strip div{ font-size:0.9rem; color:#081A33 !important; display:flex; align-items:center; gap:10px;}
+  .strip strong{ display:block; font-size:1.35rem; font-family:Georgia,serif !important; color:#081A33 !important;}
+
+  section{ padding:80px 6%; max-width:1100px; margin:0 auto; }
+  .section-eyebrow{
+    text-transform:uppercase !important; letter-spacing:0.16em !important; font-size:0.75rem;
+    color:#B9975B !important; margin-bottom:10px;
+    font-family:-apple-system, BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif !important;
+  }
+  h2{ font-size:1.9rem; font-weight:normal !important; color:#0B2545 !important; margin-bottom:14px; max-width:640px;}
+  .lede{ font-family:-apple-system, BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif !important; color:#555 !important; max-width:700px; margin-bottom:36px; }
+
+  .services{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+  .service{
+    background:var(--cream) !important; border:1px solid #e3e0d8 !important; border-top:3px solid var(--navy) !important;
+    padding:24px 22px; transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .service:hover{ transform:translateY(-3px); box-shadow:0 10px 24px rgba(11,37,69,0.08) !important;}
+  .service .icon{ width:34px; height:34px; margin-bottom:14px; color:var(--gold) !important; }
+  .service h3{ font-size:1.08rem; color:#0B2545 !important; margin-bottom:8px; font-weight:normal !important;}
+  .service p{ font-family:-apple-system, BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif !important; font-size:0.9rem; color:#555 !important;}
+
+  .mv{ background:var(--sage) !important; display:grid; grid-template-columns:1fr 1fr; gap:36px; }
+  .mv-box{ background:var(--cream) !important; padding:32px; position:relative; }
+  .mv-tag{
+    display:inline-block; background:var(--navy-deep) !important; color:var(--sage) !important;
+    padding:6px 20px; font-style:italic; font-weight:bold !important; margin-bottom:14px; font-size:1.05rem;
+  }
+  .mv-box p{ font-size:0.98rem; color:#333333 !important; }
+
+  .why{ background:var(--navy) !important; color:var(--cream) !important; position:relative; overflow:hidden;}
+  .why h2{ color:#F7F8F5 !important; }
+  .why .lede{ color:rgba(247,248,245,0.75) !important; }
+  .why-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:30px; margin-top:10px;}
+  .why-item{ border-left:2px solid var(--gold) !important; padding-left:18px;}
+  .why-item strong{ display:block; color:#B9975B !important; font-size:1.1rem; margin-bottom:6px;}
+  .why-item p{ font-family:-apple-system, BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif !important; font-size:0.92rem; color:rgba(247,248,245,0.85) !important;}
+
+  .trust{ background:var(--sage) !important; }
+  .trust-grid{ display:flex; gap:14px; flex-wrap:wrap; font-family:-apple-system, BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif !important;}
+  .trust-item{ color:#0B2545 !important;
+    background:var(--cream) !important; padding:14px 20px; font-size:0.86rem; color:var(--navy-deep) !important;
+    font-weight:600 !important; display:flex; align-items:center; gap:8px;
+  }
+  .trust-item svg{ width:16px; height:16px; color:var(--gold) !important; flex-shrink:0;}
+
+  .client-list{ display:flex; flex-wrap:wrap; gap:12px; font-family:-apple-system, BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif !important;}
+  .client-list span{ color:#0B2545 !important;
+    background:var(--sage) !important; color:var(--navy-deep) !important; padding:10px 18px; font-size:0.9rem; font-weight:600 !important;
+  }
+
+  .contact-band{ background:var(--navy) !important; color:var(--cream) !important; position:relative; overflow:hidden;}
+  .contact-band h2{ color:#F7F8F5 !important; }
+  .contact-wrap{ display:grid; grid-template-columns:1fr 1fr; gap:56px; }
+  .contact-details p{ font-family:-apple-system, BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif !important; margin-bottom:14px; color:rgba(247,248,245,0.85) !important; display:flex; gap:10px;}
+  .contact-details strong{ color:#B9975B !important; display:block; font-family:Georgia,serif !important; font-size:1rem; margin-bottom:4px;}
+
+  form{ display:flex; flex-direction:column; gap:14px; font-family:-apple-system, BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif !important;}
+  form label{ font-size:0.85rem; color:#B9975B !important; }
+  form input, form textarea{
+    padding:12px 14px; background:rgba(255,255,255,0.06) !important;
+    border:1px solid var(--line) !important; color:var(--cream) !important; font-family:inherit !important; font-size:0.95rem;
+  }
+  form input:focus, form textarea:focus{ outline:2px solid var(--gold); }
+  form button{
+    margin-top:8px; padding:14px; background:var(--gold) !important; color:var(--navy-deep) !important;
+    border:none !important; font-weight:600 !important; font-size:0.95rem; cursor:pointer;
+  }
+  form button:hover{ background:#cfaf74 !important; }
+  form button:disabled{ opacity:0.6; cursor:default; }
+  #form-status{ font-size:0.88rem; margin-top:4px; }
+
+  footer{ padding:26px 6%; text-align:center; font-size:0.82rem; color:#888888 !important; font-family:-apple-system, BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif !important;}
+
+  @media (max-width:800px){
+    .hero h1{ font-size:2rem; }
+    .services, .why-grid{ grid-template-columns:1fr; }
+    .mv, .contact-wrap{ grid-template-columns:1fr; }
+    nav a{ margin-left:12px; font-size:0.82rem;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">AVS<span>Debt Collection Management OPC</span></div>
+  <nav class="sans">
+    <a href="#services">Services</a>
+    <a href="#legalities">Legalities</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" style="padding-bottom:0; max-width:none;">
+  <div class="hero-blob"></div>
+  <div class="eyebrow sans">Extrajudicial collection &amp; credit recovery</div>
+  <h1>A justifiable, professional path to settling past-due accounts.</h1>
+  <p class="sans">AVS Debt Collection Management OPC handles extrajudicial collection, credit investigation, repossession, and litigation support — for clients who need results without compromising their reputation.</p>
+  <a href="#contact" class="cta">Talk to us</a>
+</section>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,0 C480,60 960,0 1440,40 L1440,60 L0,60 Z" fill="#A9C6A3"/></svg>
+
+<div class="strip">
+  <div><strong>20+ yrs</strong>Field experience behind our methods</div>
+  <div><strong>No Cure,<br>No Fee</strong>Compensation tied to performance</div>
+  <div><strong>SEC &amp; BIR<br>Registered</strong>Fully licensed OPC</div>
+</div>
+
+<section id="services">
+  <div class="section-eyebrow sans">Our Actions</div>
+  <h2>What AVS handles for your accounts.</h2>
+  <p class="lede">We complete predetermined collecting tasks within the allotted period, with a monthly general report and day-to-day progress updates.</p>
+  <div class="services">
+    <div class="service">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5"/></svg>
+      <h3>Extrajudicial Collection</h3>
+      <p>Structured outreach and negotiation to recover past-due balances before matters escalate to court.</p>
+    </div>
+    <div class="service">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <h3>Credit Investigation</h3>
+      <p>Verifying debtor information and financial standing to support informed collection decisions.</p>
+    </div>
+    <div class="service">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
+      <h3>Repossession</h3>
+      <p>Coordinated recovery of secured assets tied to unsettled obligations.</p>
+    </div>
+    <div class="service">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>
+      <h3>Litigation Support</h3>
+      <p>Legal follow-through when accounts require formal action, backed by our legal consultant.</p>
+    </div>
+    <div class="service">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <h3>Skip-Tracing &amp; Database Tracing</h3>
+      <p>Locating debtors who have become unreachable, using tracing and callout methods.</p>
+    </div>
+    <div class="service">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16v16H4z"/><path d="M4 4l8 7 8-7"/></svg>
+      <h3>Demand Letters &amp; Field Visits</h3>
+      <p>Formal demand letter delivery and in-person field visits as part of the collection process.</p>
+    </div>
+  </div>
+</section>
+
+<section class="mv" style="max-width:none; padding:76px 6%;">
+  <div class="mv-box">
+    <span class="mv-tag">Mission</span>
+    <p>To provide a justifiable service in line with our clients' policies, with enough satisfaction and adherence to the laws of the Republic of the Philippines in the field of debt collection industry.</p>
+  </div>
+  <div class="mv-box">
+    <span class="mv-tag">Vision</span>
+    <p>To lead the entire collection service industry into a professional service.</p>
+  </div>
+</section>
+
+<section class="why" style="max-width:none; padding:76px 6%;">
+  <div class="section-eyebrow sans">Why choose AVS</div>
+  <h2>Aggressive on recovery, professional in conduct.</h2>
+  <p class="lede">We actively seek past-due payments, but always carry this out in a manner that complies with the law and professional ethics.</p>
+  <div class="why-grid">
+    <div class="why-item">
+      <strong>Proven methods</strong>
+      <p>We generate outcomes using tried-and-true systems built over 20+ years in the field.</p>
+    </div>
+    <div class="why-item">
+      <strong>Reputation-first</strong>
+      <p>We protect our clients' corporate image with an open, agreed-upon collection approach.</p>
+    </div>
+    <div class="why-item">
+      <strong>No Cure, No Fee</strong>
+      <p>Our compensation is tied to our performance — we don't charge for results we don't deliver.</p>
+    </div>
+  </div>
+</section>
+
+<section id="legalities" class="trust" style="max-width:none; padding:60px 6%;">
+  <div class="section-eyebrow sans">Legalities</div>
+  <h2>Fully registered and compliant.</h2>
+  <div class="trust-grid">
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>SEC Certificate of Incorporation</div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Quezon City Mayor's Permit</div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>BIR Certificate of Registration</div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Barangay Business Clearance</div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>NPC Data Protection Officer Registration</div>
+  </div>
+</section>
+
+<section class="clients">
+  <div class="section-eyebrow sans">Our Clients</div>
+  <h2>Trusted by lending and financial institutions.</h2>
+  <div class="client-list">
+    <span>ASSSET Consulting Corp.</span>
+    <span>Online Loan Pilipinas</span>
+    <span>PesoRedee</span>
+    <span>Kviku</span>
+    <span>SOL Consulting Corp.</span>
+    <span>Bank of Makati</span>
+    <span>AEON Credit</span>
+  </div>
+</section>
+
+<section class="contact-band" id="contact" style="max-width:none; padding:80px 6%;">
+  <div class="section-eyebrow sans">Get in touch</div>
+  <h2>Let's talk about your accounts.</h2>
+  <div class="contact-wrap">
+    <div class="contact-details">
+      <p><span>📍</span><span><strong>Office</strong>Room 312 &amp; 314, Gen. Malvar, Brgy. Socorro, Cubao, Quezon City</span></p>
+      <p><span>📱</span><span><strong>Mobile</strong>0919-099-0117</span></p>
+      <p><span>☎️</span><span><strong>Landline</strong>(02) 8571-0290</span></p>
+      <p><span>✉️</span><span><strong>Email</strong>avsdebtcollections@gmail.com</span></p>
+    </div>
+    <form id="inquiry-form">
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" placeholder="Your name" required>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" placeholder="you@company.com" required>
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="4" placeholder="Tell us about your accounts"></textarea>
+      <button type="submit" id="submit-btn">Send inquiry</button>
+      <div id="form-status"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  © 2026 AVS Debt Collection Management OPC. All rights reserved.
+</footer>
+
+<script>
+  // Paste your deployed Google Apps Script Web App URL here:
+  const WEBAPP_URL = "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+  const form = document.getElementById('inquiry-form');
+  const statusEl = document.getElementById('form-status');
+  const btn = document.getElementById('submit-btn');
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (WEBAPP_URL.indexOf('PASTE_YOUR') === 0) {
+      statusEl.style.color = '#e8b4b4';
+      statusEl.textContent = 'Form not yet connected — set WEBAPP_URL in the code.';
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    statusEl.textContent = '';
+
+    const payload = {
+      name: document.getElementById('name').value,
+      email: document.getElementById('email').value,
+      message: document.getElementById('message').value
+    };
+
+    fetch(WEBAPP_URL, {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }).then(function(){
+      statusEl.style.color = '#B9975B';
+      statusEl.textContent = 'Thank you! We will get back to you shortly.';
+      form.reset();
+    }).catch(function(){
+      statusEl.style.color = '#e8b4b4';
+      statusEl.textContent = 'Something went wrong. Please try again.';
+    }).finally(function(){
+      btn.disabled = false;
+      btn.textContent = 'Send inquiry';
+    });
+  });
+</script>
+
+</body>
+</html>
